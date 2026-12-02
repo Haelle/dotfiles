@@ -53,8 +53,8 @@ install_node_via_asdf() {
         return 0
     fi
 
-    if asdf list nodejs &>/dev/null; then
-        log_info "Node.js déjà installé: $(asdf current nodejs 2>/dev/null | awk '{print $2}')"
+    if asdf where nodejs "$NODE_VERSION" &>/dev/null; then
+        log_info "Node.js ${NODE_VERSION} déjà installé"
         return
     fi
 
