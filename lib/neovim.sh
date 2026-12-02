@@ -55,16 +55,21 @@ install_neovim() {
         log_dry "Installation de quadlet-lsp depuis GitHub releases"
     else
         log_info "Installation de quadlet-lsp..."
-        local ql_version ql_tmp
+        local ql_version ql_tmp ql_arch
+        case "$(uname -m)" in
+            x86_64) ql_arch="amd64" ;;
+            aarch64|arm64) ql_arch="arm64" ;;
+            *) log_error "Architecture non supportée: $(uname -m)"; return 1 ;;
+        esac
         ql_version=$(curl -s https://api.github.com/repos/onlyati/quadlet-lsp/releases/latest | grep -Po '"tag_name": "\K[^"]+')
         ql_tmp=$(mktemp -d)
         if command -v apt &>/dev/null; then
-            curl -fsSL "https://github.com/onlyati/quadlet-lsp/releases/download/${ql_version}/quadlet-lsp_${ql_version#v}_linux_amd64.deb" -o "$ql_tmp/quadlet-lsp.deb" \
+            curl -fsSL "https://github.com/onlyati/quadlet-lsp/releases/download/${ql_version}/quadlet-lsp_${ql_version#v}_linux_${ql_arch}.deb" -o "$ql_tmp/quadlet-lsp.deb" \
                 && sudo dpkg -i "$ql_tmp/quadlet-lsp.deb" \
                 && log_success "quadlet-lsp installé via .deb" \
                 || log_warning "Installation quadlet-lsp échouée"
         elif command -v pacman &>/dev/null; then
-            curl -fsSL "https://github.com/onlyati/quadlet-lsp/releases/download/${ql_version}/quadlet-lsp-${ql_version#v}-linux-amd64.tar.gz" -o "$ql_tmp/quadlet-lsp.tar.gz" \
+            curl -fsSL "https://github.com/onlyati/quadlet-lsp/releases/download/${ql_version}/quadlet-lsp-${ql_version#v}-linux-${ql_arch}.tar.gz" -o "$ql_tmp/quadlet-lsp.tar.gz" \
                 && sudo tar -xzf "$ql_tmp/quadlet-lsp.tar.gz" -C /usr/local/bin/ \
                 && log_success "quadlet-lsp installé dans /usr/local/bin" \
                 || log_warning "Installation quadlet-lsp échouée"
