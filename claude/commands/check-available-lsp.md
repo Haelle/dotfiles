@@ -27,7 +27,7 @@ The official `*-lsp` plugins contain only a LICENSE and a README: their declarat
 Resolve it with `command -v`, then run it with `--version` (or `--help`). Two failure modes matter and look alike from the outside:
 
 - The binary is missing from `$PATH` — often a language server installed by Mason for Neovim, which puts it in `~/.local/share/nvim/mason/bin`, not in `$PATH`.
-- The binary resolves but does not run. An asdf shim whose package was installed under a different Node version answers `No version is set for command <name>`, so `command -v` succeeds while the server never starts.
+- The binary resolves but does not run. A mise shim whose package was installed under a different Node version than the one active in the current directory fails at launch, so `command -v` succeeds while the server never starts.
 
 ## Report
 

@@ -22,7 +22,7 @@ RUN sudo apt-get remove -y --purge qemu-system virt-manager \
  && sudo apt-get autoremove -y --purge \
  && sudo rm -rf /var/lib/apt/lists/*
 
-ENV PATH=/home/ubuntu/.local/share/nvim/mason/bin:/home/ubuntu/.asdf/shims:/home/ubuntu/.local/bin:/home/ubuntu/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+ENV PATH=/home/ubuntu/.local/share/nvim/mason/bin:/home/ubuntu/.local/share/mise/shims:/home/ubuntu/.local/bin:/home/ubuntu/.cargo/bin:/usr/local/bin:/usr/bin:/bin
 
 # 1. Plugins
 RUN nvim --headless "+Lazy! sync" "+qa!"

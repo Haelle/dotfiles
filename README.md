@@ -232,7 +232,7 @@ git clone https://github.com/Haelle/dotfiles.git ~/.dotfiles && cd ~/.dotfiles &
 ### Ce qui est installé
 
 - **Claude Code** via le script officiel (si pas déjà présent)
-- **asdf + Node.js** (cf. section asdf ci-dessous) — requis pour npm
+- **mise + Node.js** (cf. section mise ci-dessous) — requis pour npm
 - **CLAUDE.md global** — instructions personnalisées (langue, style de code, git, sécurité)
 - **Marketplace de skills local** — `claude/skills`, lié en `~/.claude/local-skills` (Python, front, DevOps, Unity, CLI, revue/debug/sécurité/tests), activé par dépôt sauf CLI et transverse
 - **Commands** — commandes custom (`/bugfix`, `/plan`, `/pr-review`, `/fix-latest-build`, etc.)
@@ -265,19 +265,23 @@ Les fichiers sensibles sont bloqués en lecture par les settings :
 - `*token*`, `*TOKEN*`
 - `master.key`, `sandbox.key`, `staging.key`, `production.key`
 
-## asdf
+## mise
 
 Gestionnaire de runtimes (Node, NeoVim, etc.) — dépendance commune des modules `claude` et `neovim`.
 
-Le binaire asdf est installé dans `~/.local/bin/asdf` (téléchargé depuis GitHub releases) et la config fish (`fish/conf.d/asdf.fish`) ajoute `~/.asdf/shims` au PATH.
+mise est installé via son dépôt apt officiel (`mise.jdx.dev/deb`, mis à jour avec le reste du système) ou via pacman sur Arch. La config fish fait `mise activate fish` : les `.tool-versions` et `mise.toml` du dossier courant sont pris en compte comme avec asdf.
+
+Les outils installés par les dotfiles sont déclarés en global (`mise use -g`) dans `~/.config/mise/config.toml`, qui reste propre à chaque PC : le reste (python, ruby…) s'ajoute à la main selon la machine.
 
 ### Versions épinglées
 
-Définies en haut de `lib/asdf.sh` pour rester synchrones entre les PC :
+Définies en haut de `lib/mise.sh` pour rester synchrones entre les PC :
 
 | Variable       | Version actuelle | Usage                         |
 | -------------- | ---------------- | ----------------------------- |
 | `NODE_VERSION` | `24.14.0`        | LSPs npm (Claude), MCP svelte |
+
+NeoVim suit `stable`.
 
 Pour mettre à jour : éditer la variable puis relancer `./install claude` (ou `./install neovim`).
 

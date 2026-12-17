@@ -151,9 +151,9 @@ install_claude_conf() {
 install_claude_deps() {
     log_header "Claude Code (dépendances)"
 
-    # asdf + Node.js (factorisé dans lib/asdf.sh) — requis pour npm
-    install_asdf_bin
-    install_node_via_asdf
+    # mise + Node.js (factorisé dans lib/mise.sh) — requis pour npm
+    install_mise_bin
+    install_node_via_mise
 
     # LSP par dépôt : voir docs/claude-par-projet.md
     local npm_packages=(ccusage bash-language-server yaml-language-server)
@@ -162,7 +162,7 @@ install_claude_deps() {
         log_dry "npm install -g ${npm_packages[*]}"
     elif command -v npm &>/dev/null; then
         log_info "Installation des paquets npm..."
-        npm install -g "${npm_packages[@]}"
+        npm install -g "${npm_packages[@]}" && mise reshim
     else
         log_warning "npm introuvable, skip des paquets npm"
     fi
