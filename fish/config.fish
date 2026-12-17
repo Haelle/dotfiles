@@ -6,8 +6,10 @@ set -g fish_greeting
 # Paths
 fish_add_path ~/.local/bin
 
-# asdf version manager
-fish_add_path ~/.asdf/shims
+# mise version manager (lit aussi les .tool-versions du dossier courant)
+if command -q mise
+    mise activate fish | source
+end
 
 # fzf key bindings via fzf.fish plugin (installé par Fisher)
 # Ctrl-R : historique avec preview

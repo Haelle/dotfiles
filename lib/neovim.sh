@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installation de NeoVim via asdf + configuration kickstart.nvim
+# Installation de NeoVim via mise + configuration kickstart.nvim
 
 install_neovim() {
     log_header "NeoVim"
@@ -22,9 +22,9 @@ install_neovim() {
         fi
     fi
 
-    # asdf + Node.js (factorisé dans lib/asdf.sh)
-    install_asdf_bin
-    install_node_via_asdf
+    # mise + Node.js (factorisé dans lib/mise.sh)
+    install_mise_bin
+    install_node_via_mise
 
     # Backup de ~/.config/nvim si existant
     if [[ -e "$nvim_config" ]]; then
@@ -82,23 +82,11 @@ install_neovim() {
         fi
     fi
 
-    # Installation NeoVim via asdf
-    local tool_versions="$HOME/.tool-versions"
+    # Installation NeoVim via mise
     if [[ "$DRY_RUN" == true ]]; then
-        log_dry "asdf plugin add neovim"
-        log_dry "asdf install neovim stable"
-        log_dry "Ajout de 'neovim stable' dans $tool_versions"
-        log_dry "asdf reshim neovim"
+        log_dry "mise use -g neovim@stable"
     else
-        log_info "Installation de NeoVim via asdf..."
-        asdf plugin add neovim || true
-        asdf install neovim stable && log_success "NeoVim stable installé via asdf" || { log_warning "Installation NeoVim via asdf échouée"; return; }
-        if ! grep -q "^neovim " "$tool_versions" 2>/dev/null; then
-            echo "neovim stable" >> "$tool_versions"
-            log_success "neovim stable ajouté dans $tool_versions"
-        else
-            log_info "neovim déjà présent dans $tool_versions"
-        fi
-        asdf reshim neovim
+        log_info "Installation de NeoVim via mise..."
+        mise use -g neovim@stable && log_success "NeoVim stable installé via mise" || log_warning "Installation NeoVim via mise échouée"
     fi
 }
