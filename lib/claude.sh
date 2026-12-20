@@ -28,16 +28,6 @@ merge_claude_settings() {
         return
     fi
 
-    # Ancien install : settings.json était un symlink vers le dépôt. On le retire
-    # pour ne pas réécrire dans le repo à travers le lien.
-    if [[ -L "$target" ]]; then
-        if [[ "$DRY_RUN" == true ]]; then
-            log_dry "rm symlink obsolète: $target"
-        else
-            rm -f "$target"
-        fi
-    fi
-
     if [[ "$DRY_RUN" == true ]]; then
         log_dry "Merge jq: $repo_settings -> $target (nos clés prioritaires, enabledPlugins remplacé)"
         return
@@ -151,7 +141,6 @@ install_claude_conf() {
 install_claude_deps() {
     log_header "Claude Code (dépendances)"
 
-    # mise + Node.js (factorisé dans lib/mise.sh) — requis pour npm
     install_mise_bin
     install_node_via_mise
 
