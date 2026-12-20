@@ -86,7 +86,6 @@ Shell moderne avec autosuggestions et completions natives.
 ```bash
 fish                 # Entrer dans Fish
 tide configure       # Configurer le prompt Tide
-chsh -s $(which fish) # Définir Fish comme shell par défaut
 ```
 
 ### Plugins installés
