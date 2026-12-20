@@ -223,12 +223,6 @@ Assistant IA en ligne de commande.
 ./install claude
 ```
 
-### Configuration seule (Docker sandbox)
-
-```bash
-git clone https://github.com/Haelle/dotfiles.git ~/.dotfiles && cd ~/.dotfiles && ./install-claude-conf
-```
-
 ### Ce qui est installé
 
 - **Claude Code** via le script officiel (si pas déjà présent)
@@ -243,19 +237,6 @@ git clone https://github.com/Haelle/dotfiles.git ~/.dotfiles && cd ~/.dotfiles &
 
 Pour spécialiser Claude dépôt par dépôt (n'activer que les skills, MCP et language servers utiles au projet) :
 [docs/claude-par-projet.md](docs/claude-par-projet.md).
-
-### Docker sandbox Claude
-
-Une image custom est disponible pour charger ma configuration Claude quand il tourne dans un
-Docker sandbox :
-
-```bash
-docker build -t claude-alxs:latest -f container/Containerfile.claude .
-docker sandbox create --template claude-alxs:latest claude .
-docker sandbox run <sandbox>
-```
-
-Copier/coller depuis le TUI plein écran : maintenir `Shift` pendant la sélection à la souris (contourne la capture souris), puis `Ctrl+Shift+C` pour copier et `Ctrl+Shift+V` pour coller.
 
 ### Sécurité
 
@@ -315,29 +296,3 @@ chsh -s $(which fish)
 ```
 
 P.S: les dépendances sont `fish`, `fzf`, `git`, `jq`, `tree` et `direnv`. Elles sont installées si `./install git (et/ou) tmux (et/ou) ssh` ont été installés. La police MesloLGS Nerd Font est nécessaire pour le prompt Tide (icônes) : sur Arch elle vient du paquet `ttf-meslo-nerd`, sur Ubuntu l'export ci-dessus la transfère depuis `~/.local/share/fonts/Meslo`.
-
-## Conteneur de dev (offline)
-
-Afin de travailler en offline ce conteneur contient tout ce qu'il faut pour que mon environnement de travail soit opérationnel.
-
-```bash
-podman build -f container/Containerfile -t dotfiles-dev .
-cd /chemin/vers/projet
-~/path/to/dotfiles/container/dev
-```
-
-`container/dev` monte le dossier courant sur `/work` et ouvre `fish` dedans, nvim/tmux/LSP prêts. Il monte aussi automatiquement, en lecture seule et seulement s'ils existent :
-
-| Hôte                                                         | Conteneur           | Usage                             |
-| ------------------------------------------------------------ | ------------------- | --------------------------------- |
-| dossier courant                                              | `/work`             | workspace                         |
-| `~/.gitconfig`, `~/.gitconfig.local`, `~/.gitconfig.*.local` | `/home/ubuntu/…`    | identité, alias, clé de signature |
-| `~/.config/git/allowed_signers`                              | idem                | vérification des signatures SSH   |
-| `~/.ssh`                                                     | `/home/ubuntu/.ssh` | clés pour committer et signer     |
-
-### Transport vers une machine hors-ligne
-
-```bash
-podman save dotfiles-dev -o dotfiles-dev.tar   # machine source
-podman load -i dotfiles-dev.tar                # machine cible
-```

@@ -36,11 +36,7 @@ install_neovim() {
         fi
     fi
 
-    # Clone kickstart.nvim (https sans clés en mode conteneur, ssh sinon)
     local nvim_repo="git@github.com:Haelle/kickstart.nvim.git"
-    if [[ -n "${NVIM_CLONE_HTTPS:-}" ]]; then
-        nvim_repo="https://github.com/Haelle/kickstart.nvim.git"
-    fi
     if [[ "$DRY_RUN" == true ]]; then
         log_dry "git clone $nvim_repo $nvim_config"
     else
